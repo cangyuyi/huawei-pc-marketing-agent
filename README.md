@@ -3,7 +3,9 @@
 [![CI](https://github.com/cangyuyi/huawei-pc-marketing-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/cangyuyi/huawei-pc-marketing-agent/actions/workflows/ci.yml)
 [![Container](https://github.com/cangyuyi/huawei-pc-marketing-agent/actions/workflows/container.yml/badge.svg)](https://github.com/cangyuyi/huawei-pc-marketing-agent/actions/workflows/container.yml)
 
-面向华为 PC 门店导购与内容运营的营销 Agent：**澄清客户需求 → 在 ima 知识库核验产品事实与图片 → 确认型号 → 生成平台图文 → 合规规则扫描 → 人工确认后导出**。
+给门店导购和内容运营使用的图文工作台。先核对产品信息、确认具体型号，再生成平台文案。规则扫描完成后由人决定是否导出。
+
+**先看数据来源**　公开演示使用本地导出的知识库快照，覆盖 10 个重点型号、68 张索引图片。快照无法反映后续变化。切换到已授权的 ima 检索后，仍需核对型号、规格和图片是否对应。[体验工作台](https://www.modelscope.cn/studios/cangyuyi/huawei-pc-marketing-agent)
 
 > **当前版本：v0.17.0**（`app.__version__` / `pyproject.toml`）。已在魔搭公开部署并复验；
 > 线上运行的是含「四件事 → 候选型号 → 3 篇文案 + 原图 → 图文工作室」新流程的版本。
@@ -300,8 +302,10 @@ AI 封面氛围图示例（只做背景，不是产品实拍）：
 
 ## 测试
 
+运行依赖由 `requirements.lock` 固定，开发工具单独列在 `requirements-dev.txt`。测试环境使用下面的命令一起安装，避免嵌套包含非标准扩展名的文件。
+
 ```bash
-python -m pip install -r requirements-dev.txt
+python -m pip install -r requirements.lock -r requirements-dev.txt
 python -m pytest -q
 ```
 
