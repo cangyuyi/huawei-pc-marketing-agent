@@ -143,6 +143,17 @@ docker run --rm -p 7860:7860 \
 按需展开下方配置。除标注必填的项目外，其余均为可选项。
 
 <details>
+<summary><strong>模型默认值与预留变量</strong></summary>
+
+| 变量 | 当前行为 |
+| --- | --- |
+| `IMAGE_MODEL` | 图像模型；主通道默认 `qwen-image-3.0-pro`。带参考图的能力以 `app/image_capabilities.py` 的探针记录为准（`gpt-image-2-w` 带图实测 503，未作为主通道） |
+| `REDIS_URL` | **预留**：`compose.yaml` 会注入，但当前代码（`app/`、`scripts/`、`tests/`）没有任何地方读取；队列/缓存尚未接入 |
+| `HOT_SOURCE` | **预留**：`compose.yaml` 会注入，但当前代码没有任何地方读取；热点来源由 `HOT_API_BASE` / `HOTSPOTS_*` 控制 |
+
+</details>
+
+<details>
 <summary><strong>知识库与检索</strong></summary>
 
 - `IMA_OPENAPI_CLIENTID` / `IMA_CLIENT_ID`　接入 ima 时必填。ima 开放平台凭证；也可用 `~/.config/ima/client_id`
@@ -176,18 +187,15 @@ docker run --rm -p 7860:7860 \
 - `LLM_IMAGE_NATIVE_BASE`　DashScope 原生 API 基址；Base URL 含 dashscope 时自动推导
 - `IMAGE_API_BASE_URL`　独立图像通道（OpenAI 兼容）；默认 `https://maas.qianwenaiapi.com/compatible-mode/v1`
 - `IMAGE_API_KEY`　独立图像通道密钥；只在服务端配置，不下发前端
-- `IMAGE_MODEL`　图像模型；主通道默认 `qwen-image-3.0-pro`。带参考图的能力以 `app/image_capabilities.py` 的探针记录为准（`gpt-image-2-w` 带图实测 503，未作为主通道）
 - `IMAGE_FALLBACK_BASE_URL` / `IMAGE_FALLBACK_API_KEY` / `IMAGE_FALLBACK_MODEL`　主通道 429/5xx/超时时的兜底图像通道
 
 </details>
 
 <details>
-<summary><strong>工作区与预留配置</strong></summary>
+<summary><strong>工作区存储</strong></summary>
 
 - `DATABASE_URL`　工作区持久化；Postgres 例：`postgresql+psycopg://rednote:rednote@127.0.0.1:5432/rednote`。未设置时工作区接口返回 `CAPABILITY_DISABLED`，对话链路不受影响
-- `REDIS_URL`　**预留**：`compose.yaml` 会注入，但当前代码（`app/`、`scripts/`、`tests/`）没有任何地方读取；队列/缓存尚未接入
 - `REDNOTE_DATA_DIR`　工作区资产目录，默认 `data`
-- `HOT_SOURCE`　**预留**：`compose.yaml` 会注入，但当前代码没有任何地方读取；热点来源由 `HOT_API_BASE` / `HOTSPOTS_*` 控制
 
 </details>
 
