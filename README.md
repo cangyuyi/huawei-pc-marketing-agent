@@ -211,20 +211,20 @@ docker run --rm -p 7860:7860 \
 
 ## 主要接口
 
-- `GET` `/healthz`　进程健康检查与版本
-- `GET` `/api/v1/readiness`　配置/接入状态，不返回密钥
-- `POST` `/api/v1/conversations/turn`　主入口：多轮澄清、选品、生成、修改、确认
-- `GET` `/api/v1/conversations/{session_id}/state`　恢复历史任务（会话状态与最近消息）
-- `GET` `/api/v1/conversations/{session_id}/export`　导出已审批的四段式报告（text/markdown）
-- `POST` `/api/v1/guide`　单轮前段检索，返回材料包；图片核验强度低于对话链路
-- `POST` `/api/v1/materials/validate`　材料包结构与完整度预检查，不代表事实真实
-- `GET` `/api/v1/platforms`　四个平台的规则
-- `GET` `/api/v1/knowledge/connection`　ima 连接状态
-- `GET` `/api/hotspots`　热点中心榜单（只读；分页读取固定发布版本，不触发抓取）
-- `GET` `/api/v1/hot-topics`　可选的热点榜单参考
-- `GET` `/api/v1/hot-charts`　热点图表数据
-- `POST` `/api/v1/hot-topics/refresh`　刷新热点数据
-- `POST` `/api/v1/images/generate`　生图入口（知识库核验原图作参考）
+- `GET` `/healthz`<br>进程健康检查与版本
+- `GET` `/api/v1/readiness`<br>配置/接入状态，不返回密钥
+- `POST` `/api/v1/conversations/turn`<br>主入口：多轮澄清、选品、生成、修改、确认
+- `GET` `/api/v1/conversations/{session_id}/state`<br>恢复历史任务（会话状态与最近消息）
+- `GET` `/api/v1/conversations/{session_id}/export`<br>导出已审批的四段式报告（text/markdown）
+- `POST` `/api/v1/guide`<br>单轮前段检索，返回材料包；图片核验强度低于对话链路
+- `POST` `/api/v1/materials/validate`<br>材料包结构与完整度预检查，不代表事实真实
+- `GET` `/api/v1/platforms`<br>四个平台的规则
+- `GET` `/api/v1/knowledge/connection`<br>ima 连接状态
+- `GET` `/api/hotspots`<br>热点中心榜单（只读；分页读取固定发布版本，不触发抓取）
+- `GET` `/api/v1/hot-topics`<br>可选的热点榜单参考
+- `GET` `/api/v1/hot-charts`<br>热点图表数据
+- `POST` `/api/v1/hot-topics/refresh`<br>刷新热点数据
+- `POST` `/api/v1/images/generate`<br>生图入口（知识库核验原图作参考）
 
 主流程示例：
 
