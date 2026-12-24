@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="390" viewBox="0 0 1200 390" role="img" aria-labelledby="title">
+<title id="title">华为 PC 营销 · 产品选型与图文复核</title>
+<defs>
+<linearGradient id="sky" x2="1" y2="0"><stop stop-color="#100f29"/><stop offset="1" stop-color="#2a4088"/></linearGradient>
+<linearGradient id="light" x2="1" y2="1"><stop stop-color="#bddfff"/><stop offset="1" stop-color="#62a6fe"/></linearGradient>
+<linearGradient id="dark" x2="1" y2="1"><stop stop-color="#4d6fd2"/><stop offset="1" stop-color="#2a4088"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff9dc"/><stop offset="1" stop-color="#ffb580"/></linearGradient>
+<linearGradient id="wire" x2="1" y2="0"><stop stop-color="#4d6fd2"/><stop offset="1" stop-color="#bddfff"/></linearGradient>
+<radialGradient id="glow" cx=".78" cy=".52" r=".49"><stop stop-color="#bddfff"/><stop offset="1" stop-color="#62a6fe" stop-opacity="0"/></radialGradient>
+<clipPath id="panel"><rect x="0" y="0" width="1200" height="390" rx="22" fill="#fff" /></clipPath></defs>
+<style>text{font-family:Inter,Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif} @media(max-width:480px){.copy{transform:translate(-29px,-18px) scale(1.1)}}</style>
+<g clip-path="url(#panel)" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="1200" height="390" rx="0" fill="url(#sky)" /><rect x="0" y="0" width="1200" height="390" rx="0" fill="url(#glow)" opacity=".68"/><circle cx="646" cy="145" r="1.2" fill="#fff" opacity=".47"/>
+<circle cx="998" cy="239" r="1.2" fill="#fff" opacity=".47"/>
+<circle cx="1146" cy="208" r="1.5" fill="#fff" opacity=".47"/>
+<circle cx="1189" cy="45" r="1.5" fill="#fff" opacity=".47"/>
+<circle cx="653" cy="113" r="0.6" fill="#fff" opacity=".47"/>
+<circle cx="538" cy="217" r="1.2" fill="#fff" opacity=".47"/>
+<circle cx="1128" cy="121" r="0.7" fill="#fff" opacity=".47"/>
+<circle cx="1123" cy="88" r="0.6" fill="#fff" opacity=".47"/>
+<circle cx="879" cy="71" r="0.6" fill="#fff" opacity=".47"/>
+<circle cx="790" cy="84" r="1.3" fill="#fff" opacity=".47"/>
+<circle cx="1046" cy="209" r="1.2" fill="#fff" opacity=".47"/>
+<circle cx="999" cy="172" r="1.1" fill="#fff" opacity=".47"/>
+<circle cx="650" cy="83" r="0.8" fill="#fff" opacity=".47"/>
+<circle cx="1097" cy="132" r="0.5" fill="#fff" opacity=".47"/>
+<circle cx="729" cy="44" r="0.8" fill="#fff" opacity=".47"/>
+<circle cx="551" cy="158" r="1.0" fill="#fff" opacity=".47"/>
+<circle cx="650" cy="12" r="1.1" fill="#fff" opacity=".47"/>
+<circle cx="776" cy="237" r="0.5" fill="#fff" opacity=".47"/>
+<circle cx="802" cy="171" r="0.7" fill="#fff" opacity=".47"/>
+<circle cx="972" cy="36" r="1.0" fill="#fff" opacity=".47"/>
+<circle cx="832" cy="275" r="0.7" fill="#fff" opacity=".47"/>
+<circle cx="683" cy="116" r="1.0" fill="#fff" opacity=".47"/>
+<circle cx="778" cy="122" r="1.3" fill="#fff" opacity=".47"/>
+<circle cx="1049" cy="10" r="0.8" fill="#fff" opacity=".47"/>
+<circle cx="524" cy="91" r="1.1" fill="#fff" opacity=".47"/>
+<circle cx="894" cy="204" r="1.3" fill="#fff" opacity=".47"/>
+<circle cx="962" cy="117" r="1.4" fill="#fff" opacity=".47"/>
+<circle cx="1188" cy="162" r="1.1" fill="#fff" opacity=".47"/>
+<circle cx="1188" cy="179" r="1.0" fill="#fff" opacity=".47"/>
+<circle cx="839" cy="120" r="1.2" fill="#fff" opacity=".47"/>
+<circle cx="1027" cy="112" r="0.5" fill="#fff" opacity=".47"/>
+<circle cx="1074" cy="159" r="0.7" fill="#fff" opacity=".47"/>
+<circle cx="857" cy="10" r="1.1" fill="#fff" opacity=".47"/>
+<circle cx="692" cy="182" r="1.0" fill="#fff" opacity=".47"/>
+<circle cx="749" cy="87" r="1.3" fill="#fff" opacity=".47"/>
+<circle cx="1193" cy="33" r="0.5" fill="#fff" opacity=".47"/>
+<circle cx="546" cy="217" r="0.8" fill="#fff" opacity=".47"/>
+<circle cx="523" cy="115" r="0.5" fill="#fff" opacity=".47"/>
+<circle cx="782" cy="59" r="1.4" fill="#fff" opacity=".47"/>
+<circle cx="848" cy="245" r="0.6" fill="#fff" opacity=".47"/>
+<circle cx="1085" cy="95" r="0.9" fill="#fff" opacity=".47"/>
+<circle cx="522" cy="218" r="0.8" fill="#fff" opacity=".47"/>
+<circle cx="616" cy="2" r="1.3" fill="#fff" opacity=".47"/><circle cx="937" cy="184" r="165" fill="none" stroke="#bddfff" stroke-opacity=".48"/><circle cx="937" cy="184" r="185" fill="none" stroke="#bddfff" stroke-width="2" stroke-dasharray="1 8" stroke-opacity=".73"/><path d="M0 384Q260 372 438 330T677 246T946 262T1210 182V400H0Z" fill="#4d6fd2" opacity=".7"/><path d="M0 400C287 320 436 378 620 292S917 448 1210 216V400Z" fill="#182047" /><path d="M0 395C287 320 436 378 620 292S917 448 1210 216" fill="none" stroke="url(#wire)" stroke-width="1.8" opacity="0.80"/>
+<path d="M0 398C287 326 436 380 620 298S917 451 1210 225" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.78"/>
+<path d="M0 401C287 332 436 382 620 304S917 454 1210 234" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.75"/>
+<path d="M0 404C287 338 436 384 620 310S917 457 1210 243" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.73"/>
+<path d="M0 407C287 344 436 386 620 316S917 460 1210 252" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.70"/>
+<path d="M0 410C287 350 436 388 620 322S917 463 1210 261" fill="none" stroke="url(#wire)" stroke-width="1.8" opacity="0.68"/>
+<path d="M0 413C287 356 436 390 620 328S917 466 1210 270" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.65"/>
+<path d="M0 416C287 362 436 392 620 334S917 469 1210 279" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.63"/>
+<path d="M0 419C287 368 436 394 620 340S917 472 1210 288" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.60"/>
+<path d="M0 422C287 374 436 396 620 346S917 475 1210 297" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.58"/>
+<path d="M0 425C287 380 436 398 620 352S917 478 1210 306" fill="none" stroke="url(#wire)" stroke-width="1.8" opacity="0.55"/>
+<path d="M0 428C287 386 436 400 620 358S917 481 1210 315" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.53"/>
+<path d="M0 431C287 392 436 402 620 364S917 484 1210 324" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.50"/>
+<path d="M0 434C287 398 436 404 620 370S917 487 1210 333" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.48"/>
+<path d="M0 437C287 404 436 406 620 376S917 490 1210 342" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.45"/>
+<path d="M0 440C287 410 436 408 620 382S917 493 1210 351" fill="none" stroke="url(#wire)" stroke-width="1.8" opacity="0.43"/>
+<path d="M0 443C287 416 436 410 620 388S917 496 1210 360" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.40"/>
+<path d="M0 446C287 422 436 412 620 394S917 499 1210 369" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.38"/>
+<path d="M0 449C287 428 436 414 620 400S917 502 1210 378" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.35"/>
+<path d="M0 452C287 434 436 416 620 406S917 505 1210 387" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.33"/><g transform="translate(675 101) scale(0.84)" >
+<path d="M0 -16Q1 -1 14 0Q1 1 0 16Q-1 1 -14 0Q-1 -1 0 -16Z" fill="#fff5cf" />
+</g>
+<g transform="translate(1138 62) scale(0.8)" >
+<path d="M0 -16Q1 -1 14 0Q1 1 0 16Q-1 1 -14 0Q-1 -1 0 -16Z" fill="#fff5cf" />
+</g>
+<g transform="translate(1092 326) scale(0.58)" >
+<path d="M0 -16Q1 -1 14 0Q1 1 0 16Q-1 1 -14 0Q-1 -1 0 -16Z" fill="#fff5cf" />
+</g>
+<g transform="translate(733 253) scale(0.52)" >
+<path d="M0 -16Q1 -1 14 0Q1 1 0 16Q-1 1 -14 0Q-1 -1 0 -16Z" fill="#fff5cf" />
+</g>
+<g transform="translate(937 192)" >
+<g transform="translate(-15 1)" >
+<rect x="-145" y="-112" width="290" height="196" rx="13" fill="#d8efff" /><rect x="-140" y="-107" width="280" height="188" rx="10" fill="#161936" /><rect x="-131" y="-97" width="262" height="167" rx="5" fill="url(#light)" /><circle cx="-50" cy="-31" r="43" fill="url(#sun)" /><path d="M-131 -8Q-90 -35 -18 4T131 -9V69H-131Z" fill="#647fcd" /><path d="M-131 24Q-49 61 0 13T131 23V70H-131Z" fill="#334b99" /><path d="M-131 24Q-49 61 0 13T131 23" fill="none" stroke="#92c5ff" stroke-width="1.5" />
+<path d="M-131 30Q-49 64 0 20T131 28" fill="none" stroke="#92c5ff" stroke-width="1.5" />
+<path d="M-131 36Q-49 67 0 27T131 33" fill="none" stroke="#92c5ff" stroke-width="1.5" />
+<path d="M-131 42Q-49 70 0 34T131 38" fill="none" stroke="#92c5ff" stroke-width="1.5" />
+<path d="M-131 48Q-49 73 0 41T131 43" fill="none" stroke="#92c5ff" stroke-width="1.5" />
+<path d="M-131 54Q-49 76 0 48T131 48" fill="none" stroke="#92c5ff" stroke-width="1.5" />
+<path d="M-131 60Q-49 79 0 55T131 53" fill="none" stroke="#92c5ff" stroke-width="1.5" />
+<path d="M-131 66Q-49 82 0 62T131 58" fill="none" stroke="#92c5ff" stroke-width="1.5" /><path d="M-145 81H145L185 108H-185Z" fill="#e2eaff" /><path d="M-185 108H185Q183 121 162 121H-162Q-183 121-185 108" fill="#879ed1" /><path d="M-42 98H42L50 105H-50Z" fill="#9fadcf" />
+</g>
+<g transform="translate(110 9) rotate(9)" >
+<rect x="-65" y="-88" width="130" height="172" rx="13" fill="#2c3269" opacity=".25"/><rect x="-65" y="-94" width="130" height="172" rx="13" fill="#fff7e8" /><rect x="-49" y="-76" width="98" height="58" rx="6" fill="#ceddff" /><path d="M-46 -21L-8 -59L9 -41L22 -51L46 -21Z" fill="#536dcc" /><circle cx="24" cy="-60" r="9" fill="#ff9554" /><path d="M-46 0H36M-46 17H19M-46 34H-17" fill="none" stroke="#3c4782" stroke-width="7" /><g transform="translate(41 58) scale(0.850)" >
+<circle cx="0" cy="0" r="40" fill="#263687" /><path d="M-17 1l11 12 24-27" fill="none" stroke="#a5fff1" stroke-width="8" />
+</g>
+
+</g>
+
+</g>
+<g class="copy">
+<path d="M68 65h9l7 23 7-16h7l7 16 7-23h9l-11 34h-8l-7-16-7 16h-8z" fill="#bddfff" /><text x="145" y="91" font-size="24" fill="#bddfff" font-weight="650" letter-spacing="3">05   /   CONTENT STUDIO</text>
+<text x="62" y="221" font-size="88" fill="#fff7e8" font-weight="720" letter-spacing="1">华为 PC 营销</text>
+<text x="68" y="297" font-size="35" fill="#f7f1ff" font-weight="500" letter-spacing="2">产品选型与图文复核</text>
+</g>
+</g>
+</svg>

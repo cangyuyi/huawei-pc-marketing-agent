@@ -1,33 +1,67 @@
-# 华为 PC 营销图文工作台
+<h1><a name="project"></a><img src="./docs/assets/project-cover.svg" width="100%" alt="华为 PC 营销图文工作台 · 选型、创作与人工复核"></h1>
 
-[![CI](https://github.com/cangyuyi/huawei-pc-marketing-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/cangyuyi/huawei-pc-marketing-agent/actions/workflows/ci.yml)
-[![Container](https://github.com/cangyuyi/huawei-pc-marketing-agent/actions/workflows/container.yml/badge.svg)](https://github.com/cangyuyi/huawei-pc-marketing-agent/actions/workflows/container.yml)
+**一张好看的海报，为什么会被退回？** 24 个配方中，有 2 个把电脑本体画丢了。这个团队项目让门店导购先确认机型，运营再用核验过的原图生成图文，最后由人工复核并决定是否导出。
 
-给门店导购和内容运营使用的图文工作台。先核对产品信息、确认具体型号，再生成平台文案。规则扫描完成后由人决定是否导出。
-
-**先看数据来源**　公开演示使用本地导出的知识库快照，覆盖 10 个重点型号、68 张索引图片。快照无法反映后续变化。切换到已授权的 ima 检索后，仍需核对型号、规格和图片是否对应。[体验工作台](https://www.modelscope.cn/studios/cangyuyi/huawei-pc-marketing-agent)
-
-> **当前版本：v0.17.0**（`app.__version__` / `pyproject.toml`）。已在魔搭公开部署并复验；
-> 线上运行的是含「四件事 → 候选型号 → 3 篇文案 + 原图 → 图文工作室」新流程的版本。
-> > 版本号口径：代码里是 `0.17.0`；前端静态资源另有 `?v=` 缓存串（当前 `0.36.0-auditfix`），
-> > 两者用途不同，不要混用。
->
-> 已实现：左侧任务栏（新建任务 / 热点搜索 / 任务列表）、热点搜索独立视图（小红书榜单、热点详情、使用热点带入对话）、可折叠右侧工作栏、自由输入优先（先理解需求，缺什么问什么）、WorkBuddy 式逐题选项卡片、工具/技能调用轨迹、多轮需求澄清、中文槽位提取、选品与硬约束核验、ima 只读检索与目录回退、规格章节与脚注提取、同型号图片核验、规则/LLM 双引擎、输入区内模型选择与服务端白名单、合规规则扫描、两道人工确认、四段式报告导出、**DashScope 原生异步生图**、热点灵感与内容目标步骤可选热点、HarmonyOS 风格 PC 工作台。
->
-> 未完成：赛事指定共享知识库接入、逐条语义核验、多 worker 会话存储、公网鉴权与限流。个人库联调始终标记 `competition_ready=false`。
+[魔搭演示](https://www.modelscope.cn/studios/cangyuyi/huawei-pc-marketing-agent) · [样图对比](#证据与样图评审对照) · [本地启动](#快速开始)
 
 ## 线上实例
 
-- 魔搭创空间（Public / Running）：https://www.modelscope.cn/studios/cangyuyi/huawei-pc-marketing-agent
-- 直接应用：https://cangyuyi-huawei-pc-marketing-agent.ms.show/
+![魔搭工作台，左侧为任务与热点入口，中央输入需求，右侧核对产品资料](app/static/samples/live-workbench.png)
+
+**先核对资料来源。** 公开演示读取本地知识库快照，覆盖 10 个重点型号、68 张索引图片。规格和价格可能变化，导出前还要核对具体配置、渠道和图片。
+
+[直接打开应用](https://cangyuyi-huawei-pc-marketing-agent.ms.show/) · [线上验收记录](docs/12_线上验证记录.md) · [团队分工](#团队分工) · [核验规则](#证据与安全约束)
+
+<details>
+<summary><strong>部署与版本</strong>　知识库、接口地址和功能范围</summary>
+
+代码版本为 `0.17.0`（`app.__version__` / `pyproject.toml`），前端静态资源使用独立缓存标识 `0.36.0-auditfix`。线上流程从需求澄清、候选型号到 3 篇文案与原图，最后进入图文工作室。
+
 - API 专用地址（脚本调用需 ModelScope token）：https://studio-cangyuyi-huawei-pc-marketing-agent.api-inference.modelscope.net
 - 当前知识库：`华为PC全板块深度知识库_v7（本地官方导出）`，10 个重点型号、68 张索引图片；`KB_SOURCE=local` 直接读取官方 ZIP。它不是实时 ima 调用，`competition_ready=false`；ZIP 不提交 GitHub，部署时放入 `data/official-kb-v7.zip`。
 
-![线上工作台](app/static/samples/live-workbench.png)
+**已实现**　左侧任务栏（新建任务 / 热点搜索 / 任务列表）、热点搜索独立视图（小红书榜单、热点详情、使用热点带入对话）、可折叠右侧工作栏、自由输入优先（先理解需求，缺什么问什么）、WorkBuddy 式逐题选项卡片、工具/技能调用轨迹、多轮需求澄清、中文槽位提取、选品与硬约束核验、ima 只读检索与目录回退、规格章节与脚注提取、同型号图片核验、规则/LLM 双引擎、输入区内模型选择与服务端白名单、合规规则扫描、两道人工确认、四段式报告导出、**DashScope 原生异步生图**、热点灵感与内容目标步骤可选热点、HarmonyOS 风格 PC 工作台。
 
-> 截图来自 Public / Running 的魔搭实例：左侧任务栏、热点搜索入口、中间自由输入对话框和可折叠右侧工作栏。完整验收记录见 [`docs/12_线上验证记录.md`](docs/12_线上验证记录.md)。
+**未完成**　赛事指定共享知识库接入、逐条语义核验、多 worker 会话存储、公网鉴权与限流。个人库联调始终标记 `competition_ready=false`。
 
-### 热点来源（MCP 已移除）
+</details>
+
+## 证据与样图（评审对照）
+
+### 风格配方实际生成样图（24 个配方）
+
+配方库 R01–R24 逐张生成样图，**已人工逐张验收：批准 22 个、剔除 2 个**（R04 水墨空间、R22 文字主视觉
+都丢了产品本体）。批准是带具名审批人、时间与**逐张 sha256 证据**的记录，不是把配方字段改成 approved。
+
+<table>
+<tr>
+<td><a href="docs/evidence/recipes/R01_杂志编辑.jpg"><img src="docs/evidence/recipes/R01_杂志编辑.jpg" width="150" alt="R01 杂志编辑"></a><br>R01 杂志编辑</td>
+<td><a href="docs/evidence/recipes/R05_电影叙事.jpg"><img src="docs/evidence/recipes/R05_电影叙事.jpg" width="150" alt="R05 电影叙事"></a><br>R05 电影叙事</td>
+</tr>
+<tr>
+<td><a href="docs/evidence/recipes/R12_黏土世界.jpg"><img src="docs/evidence/recipes/R12_黏土世界.jpg" width="150" alt="R12 黏土世界"></a><br>R12 黏土世界</td>
+<td><a href="docs/evidence/recipes/R13_像素游戏背景.jpg"><img src="docs/evidence/recipes/R13_像素游戏背景.jpg" width="150" alt="R13 像素游戏"></a><br>R13 像素游戏</td>
+</tr>
+<tr>
+<td><a href="docs/evidence/recipes/R04_水墨空间.jpg"><img src="docs/evidence/recipes/R04_水墨空间.jpg" width="150" alt="R04 水墨空间（已剔除）"></a><br>R04 水墨空间 <b>已剔除</b></td>
+<td><a href="docs/evidence/recipes/R22_文字主视觉.jpg"><img src="docs/evidence/recipes/R22_文字主视觉.jpg" width="150" alt="R22 文字主视觉（已剔除）"></a><br>R22 文字主视觉 <b>已剔除</b></td>
+</tr>
+<tr>
+<td><a href="docs/evidence/reference/kb_reference.jpg"><img src="docs/evidence/reference/kb_reference.jpg" width="150" alt="参考原图"></a><br>参考原图（图生图输入）</td>
+<td><a href="docs/evidence/screenshots/04_图文工作室重绘结果_generated_scene.jpg"><img src="docs/evidence/screenshots/04_图文工作室重绘结果_generated_scene.jpg" width="150" alt="重绘结果"></a><br>重绘结果（generated_scene）</td>
+</tr>
+</table>
+
+**全部 28 张**见 [`docs/evidence/recipes/`](docs/evidence/recipes/)（含 R01/R02 的多次迭代版），
+生成方式与验收结果见该目录 [README](docs/evidence/recipes/README.md)。
+
+生成链路只有一条：**知识库核验产品原图 + 配方提示词 → 图生图**。不提供纯文生图。
+
+> 该目录是**压缩后的展示副本，不是 sha256 证据原件**（原图 51.6 MB → 展示版 1.8 MB）。
+> 这些是生成图（`kind = generated_scene`）**不是产品实拍**，不得用于证明产品外观或当作所选配置实拍。
+> 产品图片版权归原权利人，仅用于项目展示与效果评估。
+
+## 热点来源（MCP 已移除）
 
 > ⚠️ **小红书扫码热点所用的内部授权 MCP 服务已整体移除**——它没有实际作用且登录困难
 > （云端扫码常被小红书风控拦截，要求短信验证而 MCP 无法提交）。相关模块、路由与测试已删除，
@@ -198,36 +232,7 @@ curl -s http://127.0.0.1:7860/api/v1/conversations/turn \
 
 合规核验目前是**确定性规则扫描**（绝对化用语、无依据体验、未核实价格/促销、数字可追溯性），不是逐条语义事实核验；导出报告会明确标注这一点。
 
-## 证据与样图（评审对照）
-
-### 风格配方实际生成样图（24 个配方）
-
-配方库 R01–R24 逐张生成样图，**已人工逐张验收：批准 22 个、剔除 2 个**（R04 水墨空间、R22 文字主视觉
-都丢了产品本体）。批准是带具名审批人、时间与**逐张 sha256 证据**的记录，不是把配方字段改成 approved。
-
-<table>
-<tr>
-<td><a href="docs/evidence/recipes/R01_杂志编辑.jpg"><img src="docs/evidence/recipes/R01_杂志编辑.jpg" width="150" alt="R01 杂志编辑"></a><br>R01 杂志编辑</td>
-<td><a href="docs/evidence/recipes/R05_电影叙事.jpg"><img src="docs/evidence/recipes/R05_电影叙事.jpg" width="150" alt="R05 电影叙事"></a><br>R05 电影叙事</td>
-<td><a href="docs/evidence/recipes/R12_黏土世界.jpg"><img src="docs/evidence/recipes/R12_黏土世界.jpg" width="150" alt="R12 黏土世界"></a><br>R12 黏土世界</td>
-<td><a href="docs/evidence/recipes/R13_像素游戏背景.jpg"><img src="docs/evidence/recipes/R13_像素游戏背景.jpg" width="150" alt="R13 像素游戏"></a><br>R13 像素游戏</td>
-</tr>
-<tr>
-<td><a href="docs/evidence/recipes/R04_水墨空间.jpg"><img src="docs/evidence/recipes/R04_水墨空间.jpg" width="150" alt="R04 水墨空间（已剔除）"></a><br>R04 水墨空间 <b>已剔除</b></td>
-<td><a href="docs/evidence/recipes/R22_文字主视觉.jpg"><img src="docs/evidence/recipes/R22_文字主视觉.jpg" width="150" alt="R22 文字主视觉（已剔除）"></a><br>R22 文字主视觉 <b>已剔除</b></td>
-<td><a href="docs/evidence/reference/kb_reference.jpg"><img src="docs/evidence/reference/kb_reference.jpg" width="150" alt="参考原图"></a><br>参考原图（图生图输入）</td>
-<td><a href="docs/evidence/screenshots/04_图文工作室重绘结果_generated_scene.jpg"><img src="docs/evidence/screenshots/04_图文工作室重绘结果_generated_scene.jpg" width="150" alt="重绘结果"></a><br>重绘结果（generated_scene）</td>
-</tr>
-</table>
-
-**全部 28 张**见 [`docs/evidence/recipes/`](docs/evidence/recipes/)（含 R01/R02 的多次迭代版），
-生成方式与验收结果见该目录 [README](docs/evidence/recipes/README.md)。
-
-生成链路只有一条：**知识库核验产品原图 + 配方提示词 → 图生图**。不提供纯文生图。
-
-> 该目录是**压缩后的展示副本，不是 sha256 证据原件**（原图 51.6 MB → 展示版 1.8 MB）。
-> 这些是生成图（`kind = generated_scene`）**不是产品实拍**，不得用于证明产品外观或当作所选配置实拍。
-> 产品图片版权归原权利人，仅用于项目展示与效果评估。
+## 更多样稿
 
 ### 说明书附录插图
 
@@ -381,3 +386,7 @@ vendor/ima-skill/  官方 ima 只读调用脚本
 ## License
 
 Apache-2.0（见 `LICENSE`）。第三方组件的许可与版权单独登记；未引入 GPL/AGPL 代码，模板/字体只用可商用授权资源。
+
+---
+
+[王泽栋的作品集](https://github.com/cangyuyi)　·　[返回顶部](#project)　·　[持续集成](https://github.com/cangyuyi/huawei-pc-marketing-agent/actions/workflows/ci.yml)　·　[容器检查](https://github.com/cangyuyi/huawei-pc-marketing-agent/actions/workflows/container.yml)
