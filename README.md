@@ -2,7 +2,7 @@
 
 **一张好看的海报，为什么会被退回？** 24 个配方中，有 2 个把电脑本体画丢了。这个团队项目让门店导购先确认机型，运营再用核验过的原图生成图文，最后由人工复核并决定是否导出。
 
-[魔搭演示](https://www.modelscope.cn/studios/cangyuyi/huawei-pc-marketing-agent) · [样图对比](#证据与样图评审对照) · [本地启动](#快速开始)
+[魔搭演示](https://www.modelscope.cn/studios/cangyuyi/huawei-pc-marketing-agent) · [样图对比](#证据与样图评审对照) · [团队分工](#团队分工) · [本地启动](#快速开始)
 
 ## 线上实例
 
@@ -10,7 +10,7 @@
 
 **先核对资料来源。** 公开演示读取本地知识库快照，覆盖 10 个重点型号、68 张索引图片。规格和价格可能变化，导出前还要核对具体配置、渠道和图片。
 
-[应用](https://cangyuyi-huawei-pc-marketing-agent.ms.show/) · [验收](docs/12_线上验证记录.md) · [分工](#团队分工) · [规则](#证据与安全约束)
+[打开工作台](https://cangyuyi-huawei-pc-marketing-agent.ms.show/) · [线上验收记录](docs/12_线上验证记录.md) · [复核规则](#证据与安全约束)
 
 <details>
 <summary><strong>部署与版本</strong>　知识库、接口地址和功能范围</summary>
@@ -101,25 +101,27 @@ flowchart LR
 
 ## 快速开始
 
-要求：Python 3.12、Node.js 18+（调用官方 ima Skill）、可访问 ima 与华为资源域名。
+**只看评审结果**　直接查看[入选与淘汰样图](#证据与样图评审对照)，无需配置密钥。线上实例使用的知识库 ZIP 未随代码发布。
+
+**在本机运行**　以下命令适用于 macOS 或 Linux，需 Git 和 Python 3.12。调用官方 ima Skill 还需 Node.js 18+，以及可访问 ima 与华为资源的网络。
 
 ```bash
-python3 -m venv .venv
+git clone https://github.com/cangyuyi/huawei-pc-marketing-agent.git
+cd huawei-pc-marketing-agent
+python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.lock
+```
 
-export IMA_OPENAPI_CLIENTID='...'
-export IMA_OPENAPI_APIKEY='...'
-export IMA_KB_NAME='你的知识库名称'
+启动前按[配置说明](#配置)选择一种知识库来源。应用不会自动加载 `.env`。
 
-# 可选：启用模型文案与 DashScope 生图
-export LLM_BASE_URL='https://dashscope.aliyuncs.com/compatible-mode/v1'
-export LLM_MODEL='qwen-plus'
-export LLM_API_KEY='...'
-export LLM_IMAGE_MODEL='wanx2.1-t2i-turbo'
-export ENABLE_AI_COVER=1
+- **已有 ima 知识库**　设置 `KB_SOURCE=ima`，通过启动环境注入 `IMA_OPENAPI_CLIENTID`、`IMA_OPENAPI_APIKEY` 和 `IMA_KB_NAME`。
+- **已有授权导出包**　设置 `KB_SOURCE=local`，把 `LOCAL_KB_ZIP` 指向本机 ZIP 的绝对路径。
 
-python -m uvicorn app.main:app --host 0.0.0.0 --port 7860
+先用规则流程核对机型。需要模型文案或生图时，再配置对应通道及计费账户。以下命令仅供本机访问。
+
+```bash
+python -m uvicorn app.main:app --host 127.0.0.1 --port 7860
 ```
 
 打开 `http://127.0.0.1:7860`。健康检查：`GET /healthz`；接口说明：`GET /docs`；OpenAPI：`GET /openapi.json`。
@@ -128,11 +130,13 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port 7860
 
 ### Docker
 
+以下示例使用已在宿主机配置好的 ima 环境变量，默认只将端口映射到本机。
+
 ```bash
 docker build -t huawei-pc-marketing-agent:0.17.0 .
-docker run --rm -p 7860:7860 \
+docker run --rm -p 127.0.0.1:7860:7860 \
   -e IMA_OPENAPI_CLIENTID -e IMA_OPENAPI_APIKEY -e IMA_KB_NAME \
-  -e LLM_BASE_URL -e LLM_API_KEY -e LLM_MODEL -e ENABLE_AI_COVER=1 \
+  -e KB_SOURCE=ima \
   huawei-pc-marketing-agent:0.17.0
 ```
 
@@ -337,7 +341,7 @@ python -m pip install -r requirements.lock -r requirements-dev.txt
 python -m pytest -q
 ```
 
-当前 **624 个用例**通过，覆盖需求澄清、预算/系统要求解析、选品硬约束、价格时效、图片身份与字节一致性、确认门与审批失效、LLM 输出回退、本地官方库 ZIP 适配、LangGraph 运行时与工具网关、任务资料累加（人群/平台/场景/活动/型号/热点）、3 篇文案校验（恰好 3 篇，否则拒绝保存）、生图并发与计费写锁、配方批准记录、CLI 重复导出、SSRF/分页/密钥不回显等。（六页事实引用与小红书 MCP 映射的用例已随功能删除一并移除。）测试中的产品、来源与图片均为合成对象，不代表真实知识库资料。
+[持续集成记录](https://github.com/cangyuyi/huawei-pc-marketing-agent/actions/workflows/ci.yml)列出各版本的测试结果。用例覆盖需求澄清、预算/系统要求解析、选品硬约束、价格时效、图片身份与字节一致性、确认门与审批失效、LLM 输出回退、本地官方库 ZIP 适配、LangGraph 运行时与工具网关、任务资料累加（人群/平台/场景/活动/型号/热点）、3 篇文案校验（恰好 3 篇，否则拒绝保存）、生图并发与计费写锁、配方批准记录、CLI 重复导出、SSRF/分页/密钥不回显等。（六页事实引用与小红书 MCP 映射的用例已随功能删除一并移除。）测试中的产品、来源与图片均为合成对象，不代表真实知识库资料。
 
 ## 部署说明
 
@@ -350,9 +354,9 @@ python -m pytest -q
 当前镜像标签包括 `latest`、`0.17.0`、`v0.17.0` 和 `sha-<commit>`：
 
 ```bash
-docker run --rm -p 7860:7860 \
+docker run --rm -p 127.0.0.1:7860:7860 \
   -e IMA_OPENAPI_CLIENTID -e IMA_OPENAPI_APIKEY -e IMA_KB_NAME \
-  -e LLM_BASE_URL -e LLM_API_KEY -e LLM_MODEL -e ENABLE_AI_COVER=1 \
+  -e KB_SOURCE=ima \
   ghcr.io/cangyuyi/huawei-pc-marketing-agent:0.17.0
   ghcr.io/cangyuyi/huawei-pc-marketing-agent:0.17.0
 ```
