@@ -10,7 +10,7 @@
 
 **先核对资料来源。** 公开演示读取本地知识库快照，覆盖 10 个重点型号、68 张索引图片。规格和价格可能变化，导出前还要核对具体配置、渠道和图片。
 
-[直接打开应用](https://cangyuyi-huawei-pc-marketing-agent.ms.show/) · [线上验收记录](docs/12_线上验证记录.md) · [团队分工](#团队分工) · [核验规则](#证据与安全约束)
+[应用](https://cangyuyi-huawei-pc-marketing-agent.ms.show/) · [验收](docs/12_线上验证记录.md) · [分工](#团队分工) · [规则](#证据与安全约束)
 
 <details>
 <summary><strong>部署与版本</strong>　知识库、接口地址和功能范围</summary>
@@ -129,50 +129,67 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port 7860
 ### Docker
 
 ```bash
-docker build -t huawei-pc-marketing-agent:0.13.1 .
+docker build -t huawei-pc-marketing-agent:0.17.0 .
 docker run --rm -p 7860:7860 \
   -e IMA_OPENAPI_CLIENTID -e IMA_OPENAPI_APIKEY -e IMA_KB_NAME \
   -e LLM_BASE_URL -e LLM_API_KEY -e LLM_MODEL -e ENABLE_AI_COVER=1 \
-  huawei-pc-marketing-agent:0.13.1
-docker run --rm -p 7860:7860 \
-  -e IMA_OPENAPI_CLIENTID -e IMA_OPENAPI_APIKEY -e IMA_KB_NAME \
-  -e LLM_BASE_URL -e LLM_API_KEY -e LLM_MODEL -e ENABLE_AI_COVER=1 \
-  huawei-pc-marketing-agent:0.13.1
+  huawei-pc-marketing-agent:0.17.0
 ```
 
 镜像以非 root 用户运行，包含 Node 运行时、健康检查和 `vendor/ima-skill` 只读调用脚本。推送到 `main` 后，GitHub Actions 会自动构建并发布 `ghcr.io/cangyuyi/huawei-pc-marketing-agent:latest`。
 
 ## 配置
 
-| 变量 | 必填 | 说明 |
-|---|---|---|
-| `IMA_OPENAPI_CLIENTID` / `IMA_CLIENT_ID` | 是 | ima 开放平台凭证；也可用 `~/.config/ima/client_id` |
-| `IMA_OPENAPI_APIKEY` / `IMA_API_KEY` | 是 | ima 开放平台凭证；也可用 `~/.config/ima/api_key` |
-| `IMA_KB_NAME` | 是 | 知识库精确名称；默认值为赛事指定库占位 |
-| `KB_SOURCE` | 否 | `ima` 或 `local`；`local` 读取官方知识库 ZIP 导出 |
-| `LOCAL_KB_ZIP` | 否 | 本地官方库 ZIP 路径，默认 `/app/data/official-kb-v7.zip` |
-| `LOCAL_KB_NAME` | 否 | 本地官方库显示名称 |
-| `XHS_MCP_BASE` | 否 | 小红书 MCP 服务地址；留空则使用公开热榜/编辑方向 |
-| `XHS_MCP_TOKEN` | 否 | 小红书 MCP 访问令牌；仅服务端使用 |
-| `IMA_NODE_BIN` | 否 | Node 绝对路径；PATH 中已有 `node` 时不需要 |
-| `LLM_BASE_URL` | 否 | OpenAI 兼容服务地址，必须 HTTPS（本机地址可用 HTTP） |
-| `LLM_API_KEY` | 否 | 模型密钥；规则引擎不需要 |
-| `LLM_MODEL` | 否 | 单模型模式下的文本模型名称；也是默认值 |
-| `LLM_MODELS_JSON` | 否 | 多供应商文本模型注册表（JSON 数组，服务端保存 base_url/api_key/model/context/default）；设置后优先于单模型配置，密钥不下发前端 |
-| `LLM_ALLOWED_MODELS` | 否 | 逗号分隔的可选模型白名单；UI 只能选择这里列出的模型 |
-| `LLM_TIMEOUT` / `LLM_MAX_TOKENS` | 否 | 超时与输出上限，自动限制在安全范围 |
-| `ENABLE_AI_COVER` | 否 | `1` 才启用 AI 氛围封面；只生成背景，不生成产品外观 |
-| `LLM_IMAGE_MODEL` | 否 | 生图模型；DashScope 默认 `wanx2.1-t2i-turbo` |
-| `LLM_IMAGE_SIZE` | 否 | 生图尺寸，默认 `768*1024`（3:4） |
-| `LLM_IMAGE_NATIVE_BASE` | 否 | DashScope 原生 API 基址；Base URL 含 dashscope 时自动推导 |
-| `IMAGE_API_BASE_URL` | 否 | 独立图像通道（OpenAI 兼容）；默认 `https://maas.qianwenaiapi.com/compatible-mode/v1` |
-| `IMAGE_API_KEY` | 否 | 独立图像通道密钥；只在服务端配置，不下发前端 |
-| `IMAGE_MODEL` | 否 | 图像模型；主通道默认 `qwen-image-3.0-pro`。带参考图的能力以 `app/image_capabilities.py` 的探针记录为准（`gpt-image-2-w` 带图实测 503，未作为主通道） |
-| `IMAGE_FALLBACK_BASE_URL` / `IMAGE_FALLBACK_API_KEY` / `IMAGE_FALLBACK_MODEL` | 否 | 主通道 429/5xx/超时时的兜底图像通道 |
-| `DATABASE_URL` | 否 | 工作区持久化；Postgres 例：`postgresql+psycopg://rednote:rednote@127.0.0.1:5432/rednote`。未设置时工作区接口返回 `CAPABILITY_DISABLED`，对话链路不受影响 |
-| `REDIS_URL` | 否 | **预留**：`compose.yaml` 会注入，但当前代码（`app/`、`scripts/`、`tests/`）没有任何地方读取；队列/缓存尚未接入 |
-| `REDNOTE_DATA_DIR` | 否 | 工作区资产目录，默认 `data` |
-| `HOT_SOURCE` | 否 | **预留**：`compose.yaml` 会注入，但当前代码没有任何地方读取；热点来源由 `HOT_API_BASE` / `HOTSPOTS_*` 控制 |
+按需展开下方配置。除标注必填的项目外，其余均为可选项。
+
+<details>
+<summary><strong>知识库与检索</strong></summary>
+
+- `IMA_OPENAPI_CLIENTID` / `IMA_CLIENT_ID`　接入 ima 时必填。ima 开放平台凭证；也可用 `~/.config/ima/client_id`
+- `IMA_OPENAPI_APIKEY` / `IMA_API_KEY`　接入 ima 时必填。ima 开放平台凭证；也可用 `~/.config/ima/api_key`
+- `IMA_KB_NAME`　接入 ima 时必填。知识库精确名称；默认值为赛事指定库占位
+- `KB_SOURCE`　`ima` 或 `local`；`local` 读取官方知识库 ZIP 导出
+- `LOCAL_KB_ZIP`　本地官方库 ZIP 路径，默认 `/app/data/official-kb-v7.zip`
+- `LOCAL_KB_NAME`　本地官方库显示名称
+- `IMA_NODE_BIN`　Node 绝对路径；PATH 中已有 `node` 时不需要
+
+</details>
+
+<details>
+<summary><strong>文案与模型选择</strong></summary>
+
+- `LLM_BASE_URL`　OpenAI 兼容服务地址，必须 HTTPS（本机地址可用 HTTP）
+- `LLM_API_KEY`　模型密钥；规则引擎不需要
+- `LLM_MODEL`　单模型模式下的文本模型名称；也是默认值
+- `LLM_MODELS_JSON`　多供应商文本模型注册表（JSON 数组，服务端保存 base_url/api_key/model/context/default）；设置后优先于单模型配置，密钥不下发前端
+- `LLM_ALLOWED_MODELS`　逗号分隔的可选模型白名单；UI 只能选择这里列出的模型
+- `LLM_TIMEOUT` / `LLM_MAX_TOKENS`　超时与输出上限，自动限制在安全范围
+
+</details>
+
+<details>
+<summary><strong>图片生成</strong></summary>
+
+- `ENABLE_AI_COVER`　`1` 才启用 AI 氛围封面；只生成背景，不生成产品外观
+- `LLM_IMAGE_MODEL`　生图模型；DashScope 默认 `wanx2.1-t2i-turbo`
+- `LLM_IMAGE_SIZE`　生图尺寸，默认 `768*1024`（3:4）
+- `LLM_IMAGE_NATIVE_BASE`　DashScope 原生 API 基址；Base URL 含 dashscope 时自动推导
+- `IMAGE_API_BASE_URL`　独立图像通道（OpenAI 兼容）；默认 `https://maas.qianwenaiapi.com/compatible-mode/v1`
+- `IMAGE_API_KEY`　独立图像通道密钥；只在服务端配置，不下发前端
+- `IMAGE_MODEL`　图像模型；主通道默认 `qwen-image-3.0-pro`。带参考图的能力以 `app/image_capabilities.py` 的探针记录为准（`gpt-image-2-w` 带图实测 503，未作为主通道）
+- `IMAGE_FALLBACK_BASE_URL` / `IMAGE_FALLBACK_API_KEY` / `IMAGE_FALLBACK_MODEL`　主通道 429/5xx/超时时的兜底图像通道
+
+</details>
+
+<details>
+<summary><strong>工作区与预留配置</strong></summary>
+
+- `DATABASE_URL`　工作区持久化；Postgres 例：`postgresql+psycopg://rednote:rednote@127.0.0.1:5432/rednote`。未设置时工作区接口返回 `CAPABILITY_DISABLED`，对话链路不受影响
+- `REDIS_URL`　**预留**：`compose.yaml` 会注入，但当前代码（`app/`、`scripts/`、`tests/`）没有任何地方读取；队列/缓存尚未接入
+- `REDNOTE_DATA_DIR`　工作区资产目录，默认 `data`
+- `HOT_SOURCE`　**预留**：`compose.yaml` 会注入，但当前代码没有任何地方读取；热点来源由 `HOT_API_BASE` / `HOTSPOTS_*` 控制
+
+</details>
 
 应用不会自动读取 `.env`；请由启动环境或平台 Secrets 注入。`.env.example` 只有占位符。
 
@@ -194,22 +211,20 @@ docker run --rm -p 7860:7860 \
 
 ## 主要接口
 
-| 方法 | 路径 | 说明 |
-|---|---|---|
-| `GET` | `/healthz` | 进程健康检查与版本 |
-| `GET` | `/api/v1/readiness` | 配置/接入状态，不返回密钥 |
-| `POST` | `/api/v1/conversations/turn` | 主入口：多轮澄清、选品、生成、修改、确认 |
-| `GET` | `/api/v1/conversations/{session_id}/state` | 恢复历史任务（会话状态与最近消息） |
-| `GET` | `/api/v1/conversations/{session_id}/export` | 导出已审批的四段式报告（text/markdown） |
-| `POST` | `/api/v1/guide` | 单轮前段检索，返回材料包；图片核验强度低于对话链路 |
-| `POST` | `/api/v1/materials/validate` | 材料包结构与完整度预检查，不代表事实真实 |
-| `GET` | `/api/v1/platforms` | 四个平台的规则 |
-| `GET` | `/api/v1/knowledge/connection` | ima 连接状态 |
-| `GET` | `/api/hotspots` | 热点中心榜单（只读；分页读取固定发布版本，不触发抓取） |
-| `GET` | `/api/v1/hot-topics` | 可选的热点榜单参考 |
-| `GET` | `/api/v1/hot-charts` | 热点图表数据 |
-| `POST` | `/api/v1/hot-topics/refresh` | 刷新热点数据 |
-| `POST` | `/api/v1/images/generate` | 生图入口（知识库核验原图作参考） |
+- `GET` `/healthz`　进程健康检查与版本
+- `GET` `/api/v1/readiness`　配置/接入状态，不返回密钥
+- `POST` `/api/v1/conversations/turn`　主入口：多轮澄清、选品、生成、修改、确认
+- `GET` `/api/v1/conversations/{session_id}/state`　恢复历史任务（会话状态与最近消息）
+- `GET` `/api/v1/conversations/{session_id}/export`　导出已审批的四段式报告（text/markdown）
+- `POST` `/api/v1/guide`　单轮前段检索，返回材料包；图片核验强度低于对话链路
+- `POST` `/api/v1/materials/validate`　材料包结构与完整度预检查，不代表事实真实
+- `GET` `/api/v1/platforms`　四个平台的规则
+- `GET` `/api/v1/knowledge/connection`　ima 连接状态
+- `GET` `/api/hotspots`　热点中心榜单（只读；分页读取固定发布版本，不触发抓取）
+- `GET` `/api/v1/hot-topics`　可选的热点榜单参考
+- `GET` `/api/v1/hot-charts`　热点图表数据
+- `POST` `/api/v1/hot-topics/refresh`　刷新热点数据
+- `POST` `/api/v1/images/generate`　生图入口（知识库核验原图作参考）
 
 主流程示例：
 
@@ -330,8 +345,8 @@ python -m pytest -q
 docker run --rm -p 7860:7860 \
   -e IMA_OPENAPI_CLIENTID -e IMA_OPENAPI_APIKEY -e IMA_KB_NAME \
   -e LLM_BASE_URL -e LLM_API_KEY -e LLM_MODEL -e ENABLE_AI_COVER=1 \
-  ghcr.io/cangyuyi/huawei-pc-marketing-agent:0.13.1
-  ghcr.io/cangyuyi/huawei-pc-marketing-agent:0.13.1
+  ghcr.io/cangyuyi/huawei-pc-marketing-agent:0.17.0
+  ghcr.io/cangyuyi/huawei-pc-marketing-agent:0.17.0
 ```
 
 要得到可访问的完整实例，需要容器托管环境（ModelScope 创空间、Render、Fly.io、Railway、云服务器等）并配置 ima/模型凭证。当前实例已按 ModelScope Docker SDK 部署在 7860 端口；重建步骤见 [`docs/10_ModelScope部署.md`](docs/10_ModelScope部署.md)。
@@ -389,4 +404,4 @@ Apache-2.0（见 `LICENSE`）。第三方组件的许可与版权单独登记；
 
 ---
 
-[王泽栋的作品集](https://github.com/cangyuyi)　·　[返回顶部](#project)　·　[持续集成](https://github.com/cangyuyi/huawei-pc-marketing-agent/actions/workflows/ci.yml)　·　[容器检查](https://github.com/cangyuyi/huawei-pc-marketing-agent/actions/workflows/container.yml)
+[作品集](https://github.com/cangyuyi) · [返回顶部](#project) · [CI](https://github.com/cangyuyi/huawei-pc-marketing-agent/actions/workflows/ci.yml) · [容器检查](https://github.com/cangyuyi/huawei-pc-marketing-agent/actions/workflows/container.yml)
